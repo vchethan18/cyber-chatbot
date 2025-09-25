@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cybersecurity Chatbot</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A simple cybersecurity chatbot that answers questions about online safety, malware, phishing, and ethical hacking.">
+  <meta name="keywords" content="cybersecurity chatbot, online safety, malware, phishing, ethical hacking, simple chatbot">
+  <meta name="author" content="Your Name">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    #chatbox { width: 300px; height: 400px; border: 1px solid #ccc; padding: 10px; overflow-y: scroll; }
+    #userInput { width: 200px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cybersecurity Chatbot</h1>
+    <h2>Ask about malware, phishing, online threats, and safe internet practices</h2>
+  </header>
+
+  <section>
+    <p>
+      This chatbot is designed to help beginners learn cybersecurity concepts. 
+      Type a question below and get a quick answer on online safety, threats, 
+      or basic ethical hacking tips.
+    </p>
+  </section>
+
+  <div id="chatbox"></div>
+  <input id="userInput" type="text" placeholder="Ask your cybersecurity question..." />
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    function sendMessage() {
+      let input = document.getElementById("userInput").value.toLowerCase();
+      let chatbox = document.getElementById("chatbox");
+      chatbox.innerHTML += "<b>You:</b> " + input + "<br>";
+
+      // Rule-based cybersecurity responses
+      let response = "";
+      if(input.includes("hello") || input.includes("hi")) {
+        response = "Hi! I am your Cybersecurity Chatbot. Ask me anything about online safety.";
+      } else if(input.includes("malware")) {
+        response = "Malware is malicious software designed to damage or gain unauthorized access to systems.";
+      } else if(input.includes("phishing")) {
+        response = "Phishing is a cyber attack where attackers trick users into giving sensitive info like passwords.";
+      } else if(input.includes("hack") || input.includes("ethical hacking")) {
+        response = "Ethical hacking is testing systems for vulnerabilities legally to improve security.";
+      } else if(input.includes("password")) {
+        response = "Always use strong, unique passwords with a mix of letters, numbers, and symbols.";
+      } else if(input.includes("seo")) {
+        response = "SEO is Search Engine Optimization, unrelated to cybersecurity, but important for websites.";
+      } else {
+        response = "I don’t understand yet. Ask me about malware, phishing, hacking, or online safety.";
+      }
+
+      chatbox.innerHTML += "<b>Bot:</b> " + response + "<br>";
+      document.getElementById("userInput").value = "";
+    }
+  </script>
+</body>
+</html>
