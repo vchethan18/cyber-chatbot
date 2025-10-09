@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vchethan18.github.io/cyber-chatbot/sitemap.xml
